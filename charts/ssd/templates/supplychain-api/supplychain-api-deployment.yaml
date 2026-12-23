@@ -269,15 +269,23 @@ spec:
               - key: app-config.yaml
                 path: app-config.yaml
             defaultMode: 420
-        - configMap:
+        - name: supplychain-api-cm
+          projected:
             defaultMode: 420
-            items:
-            - key: ssd-integrations.yaml
-              path: ssd-integrations.yaml
-            - key: ssd-whitelist.yaml
-              path: ssd-whitelist.yaml
-            name: supplychain-api-cm
-          name: supplychain-api-cm
+            sources:
+            - configMap:
+                name: supplychain-api-cm
+                items:
+                - key: ssd-integrations.yaml
+                  path: ssd-integrations.yaml
+                - key: ssd-whitelist.yaml
+                  path: ssd-whitelist.yaml
+            - configMap:
+                name: scandata-archival
+                optional: true
+                items:
+                - key: scandata-archival.yaml
+                  path: scandata-archival.yaml
         - name: ssdsecret
           secret:
             defaultMode: 420

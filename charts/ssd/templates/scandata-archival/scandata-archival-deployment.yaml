@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scandata-archival
+  labels:
+    app: ssd
+{{ include "ssd.standard-labels" . | indent 4 }}
+    component: scandata-archival
+spec:
+  replicas: {{ .Values.scandataarchival.replicaCount }} # one pass at a time
+  strategy:
+    type: Recreate # never two pods archiving at once
+  selector:
+    matchLabels:
+      app: ssd
+      component: scandata-archival
+  template:
+    metadata:
+      labels:
+        app: ssd
+        component: scandata-archival
+{{ include "ssd.standard-labels" . | indent 8 }}
+      annotations:
+        checksum/configmap: {{ include (print $.Template.BasePath "/scandata-archival/scandata-archival-configmap.yaml") . | sha256sum }}
+{{- if .Values.scandataarchival.annotations }}
+{{ toYaml .Values.scandataarchival.annotations | indent 8 }}
+{{- end }}
+    spec:
+      containers:
+        - name: scandata-archival
+          image: {{ template "scandataarchival.image" . }}
+          imagePullPolicy: {{ .Values.scandataarchival.image.pullPolicy }}
+          {{- with .Values.scandataarchival.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          volumeMounts:
+            - name: config
+              mountPath: /app/config
+            # a directory, not subPath, so a rotated token is picked up
+            - name: token
+              mountPath: /app/secrets/scandata-archival-token
+              readOnly: true
+      {{- if .Values.imagePullSecret }}
+      imagePullSecrets:
+      - name: {{ .Values.imagePullSecret }}
+      {{- end }}
+      volumes:
+        - name: config
+          configMap:
+            name: scandata-archival
+        - name: token
+          secret:
+            secretName: ssd-scandata-archival-token # internal-account token under key "token"
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

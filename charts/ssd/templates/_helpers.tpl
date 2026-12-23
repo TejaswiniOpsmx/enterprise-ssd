@@ -489,6 +489,16 @@ Return the proper AMI CATALOG Image
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
 {{- end -}}
 
+{{/*
+Return the proper scandata-archival image name
+*/}}
+{{- define "scandataarchival.image" -}}
+{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $repositoryName := .Values.scandataarchival.image.repository -}}
+{{- $tag := .Values.scandataarchival.image.tag | toString -}}
+{{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
+{{- end -}}
+
 Return the proper SHEID PROCESSOR Image
 */}}
 {{- define "shieldprocessor.image" -}}
