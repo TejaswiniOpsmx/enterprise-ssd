@@ -883,7 +883,7 @@ mobsf:
 zap:
   image:
     repository: zap
-    tag: "2026-03-00"
+    tag: "2026-03-01"
     pullPolicy: IfNotPresent
 
   replicaCount: 1
@@ -966,6 +966,23 @@ amicatalog:
     pullPolicy: IfNotPresent
 
   replicaCount: 0
+
+  annotations: {}
+
+  resources: {}
+#################################################################################
+# scandata-archival (OP-26415). Archives old scan data; dryRun only logs what it
+# would archive. Set dryRun to false once the plans look right.
+scandataarchival:
+  image:
+    repository: scandata-archival
+    tag: "latest"
+    pullPolicy: IfNotPresent
+
+  replicaCount: 1 # one pass at a time
+
+  retentionMonths: 6
+  dryRun: true
 
   annotations: {}
 

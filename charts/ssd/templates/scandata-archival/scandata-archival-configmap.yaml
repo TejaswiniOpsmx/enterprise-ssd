@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: scandata-archival
+  labels:
+    app: ssd
+{{ include "ssd.standard-labels" . | indent 4 }}
+    component: scandata-archival
+data:
+  # anything left out takes its default, see sample-config.yaml
+  scandata-archival.yaml: |
+    retentionMonths: {{ .Values.scandataarchival.retentionMonths }}
+    # passes only log what they would archive; set dryRun to false once the plans look right and you want to begin archival
+    dryRun: {{ .Values.scandataarchival.dryRun }}
