@@ -19,6 +19,8 @@ maxConcurrentSourceWorkflowTaskExecutionSize: 0 # optional field; default is 0 w
 aibomServiceAddr: "http://aibom-service:8082"
 aifpSvc: "http://ai-guardian-remediation:8588"
 aiEnabled: true
+dastSpiderDepth: 3
+dastSpiderMaxChildren: 15
 # AMI scanning (OP-26140). Public AMIs are scanned by the central SSD.
 # Local SSD: set publicAmiScanEnabled and the central address, and create
 # the Secret public-ami-scan-central with key apiKey (the central ssdgate API key).

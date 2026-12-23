@@ -29,3 +29,12 @@ SSD_OPA_URL: "http://ssd-opa:8200"
 
 HBOM_REEVAL_ENABLED: "false"
 HBOM_REEVAL_INTERVAL: "24h"
+
+# Errata lookup and NLI engine (kubeyaml #1078).
+HBOM_ERRATA_URL: "{{ .Values.hbom.errataUrl }}"
+HBOM_ERRATA_TIMEOUT: "10s"
+HBOM_NLI_URL: "{{ .Values.hbom.nliUrl }}"
+HBOM_NLI_TIMEOUT: "60s"
+# API keys are not set here. Add them, base64 encoded, to the Secret hbom-generator-secrets:
+#   HBOM_ERRATA_API_KEY  one of ssd-hbom-advisories' API_KEYS; sent as Bearer on errata lookups
+#   HBOM_NLI_API_KEY     nli-engine's HBOM_ERRATA_LOOKUP_API_KEY; sent as Bearer on errata searches

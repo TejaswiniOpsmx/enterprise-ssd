@@ -942,6 +942,11 @@ hbom:
 
   replicaCount: 1
 
+  # Errata lookup and NLI engine endpoints (kubeyaml #1078). The API keys go in the
+  # Secret hbom-generator-secrets (HBOM_ERRATA_API_KEY, HBOM_NLI_API_KEY).
+  errataUrl: "http://34.16.20.184:8083"
+  nliUrl: "http://ai-guardian-nli-engine.aig.svc.cluster.local:8599"
+
   annotations: {}
 
   probes: {}
